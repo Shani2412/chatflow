@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatFlow - Real-Time Messaging</title>
+    <link rel="stylesheet" href="chatflow.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">💬 ChatFlow</div>
+                <div class="user-status">
+                    <div class="status-dot"></div>
+                    <span>Online</span>
+                </div>
+            </div>
+
+            <div class="search-bar">
+                <input type="text" class="search-input" placeholder="Search conversations..." id="searchInput">
+            </div>
+
+            <div class="chat-list" id="chatList">
+                <div class="chat-item active" data-chat="alex">
+                    <div class="avatar online">A</div>
+                    <div class="chat-info">
+                        <div class="chat-name">Alex Johnson</div>
+                        <div class="last-message">Hey! How's your project going?</div>
+                    </div>
+                    <div class="chat-time">2m</div>
+                </div>
+
+                <div class="chat-item" data-chat="sarah">
+                    <div class="avatar online">S</div>
+                    <div class="chat-info">
+                        <div class="chat-name">Sarah Wilson</div>
+                        <div class="last-message">Thanks for the help yesterday!</div>
+                    </div>
+                    <div class="chat-time">1h</div>
+                </div>
+
+                <div class="chat-item" data-chat="mike">
+                    <div class="avatar">M</div>
+                    <div class="chat-info">
+                        <div class="chat-name">Mike Chen</div>
+                        <div class="last-message">Let's catch up soon</div>
+                    </div>
+                    <div class="chat-time">2d</div>
+                </div>
+
+                <div class="chat-item" data-chat="emma">
+                    <div class="avatar online">E</div>
+                    <div class="chat-info">
+                        <div class="chat-name">Emma Davis</div>
+                        <div class="last-message">The meeting is at 3 PM</div>
+                    </div>
+                    <div class="chat-time">3d</div>
+                </div>
+
+                <div class="chat-item" data-chat="team">
+                    <div class="avatar online">T</div>
+                    <div class="chat-info">
+                        <div class="chat-name">Team Chat</div>
+                        <div class="last-message">Great work everyone! 🎉</div>
+                    </div>
+                    <div class="chat-time">5d</div>
+                </div>
+            </div>
+
+            <div class="online-users">
+                <div class="online-title">Online Now</div>
+                <div class="online-user">
+                    <div class="online-avatar">A</div>
+                    <div class="online-name">Alex Johnson</div>
+                </div>
+                <div class="online-user">
+                    <div class="online-avatar">S</div>
+                    <div class="online-name">Sarah Wilson</div>
+                </div>
+                <div class="online-user">
+                    <div class="online-avatar">E</div>
+                    <div class="online-name">Emma Davis</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Chat Area -->
+        <div class="main-chat">
+            <div class="chat-header">
+                <div class="current-chat-info">
+                    <div class="avatar online" id="currentAvatar">A</div>
+                    <div class="current-chat-details">
+                        <h3 id="currentName">Alex Johnson</h3>
+                        <p id="currentStatus">Active now</p>
+                    </div>
+                </div>
+                <div class="chat-actions">
+                    <button class="action-btn" title="Voice Call">📞</button>
+                    <button class="action-btn" title="Video Call">📹</button>
+                    <button class="action-btn" title="More Options">⚙️</button>
+                </div>
+            </div>
+
+            <div class="messages-container" id="messagesContainer">
+                <div class="message">
+                    <div class="message-avatar">A</div>
+                    <div class="message-content">
+                        <div class="message-text">Hey! How's your project going?</div>
+                        <div class="message-time">2:30 PM</div>
+                    </div>
+                </div>
+
+                <div class="message sent">
+                    <div class="message-avatar">Y</div>
+                    <div class="message-content">
+                        <div class="message-text">Going great! Just finished the main functionality. Thanks for asking! 😊</div>
+                        <div class="message-time">2:32 PM</div>
+                    </div>
+                </div>
+
+                <div class="message">
+                    <div class="message-avatar">A</div>
+                    <div class="message-content">
+                        <div class="message-text">That's awesome! Can't wait to see it. Are you planning to demo it tomorrow?</div>
+                        <div class="message-time">2:33 PM</div>
+                    </div>
+                </div>
+
+                <div class="message sent">
+                    <div class="message-avatar">Y</div>
+                    <div class="message-content">
+                        <div class="message-text">Yes! I'll be presenting it in the morning session.</div>
+                        <div class="message-time">2:35 PM</div>
+                    </div>
+                </div>
+
+                <div class="typing-indicator" id="typingIndicator" style="display: none;">
+                    <div class="message-avatar">A</div>
+                    <div>
+                        <span>Alex is typing</span>
+                        <div class="typing-dots">
+                            <div class="typing-dot"></div>
+                            <div class="typing-dot"></div>
+                            <div class="typing-dot"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="message-input-container">
+                <div class="message-input-wrapper">
+                    <div class="input-actions">
+                        <button class="input-btn" title="Attach File">📎</button>
+                        <button class="input-btn" id="emojiBtn" title="Emoji">😊</button>
+                    </div>
+                    <input type="text" class="message-input" placeholder="Type a message..." id="messageInput">
+                    <button class="send-btn" id="sendBtn">➤</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Emoji Picker -->
+    <div class="emoji-picker" id="emojiPicker">
+        <span class="emoji">😊</span><span class="emoji">😂</span><span class="emoji">🥰</span><span class="emoji">😎</span>
+        <span class="emoji">🤔</span><span class="emoji">😍</span><span class="emoji">🎉</span><span class="emoji">👍</span>
+        <span class="emoji">❤️</span><span class="emoji">🔥</span><span class="emoji">💯</span><span class="emoji">🚀</span>
+        <span class="emoji">⭐</span><span class="emoji">💡</span><span class="emoji">🎯</span><span class="emoji">✨</span>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <div id="notificationText">New message received!</div>
+    </div>
+
+    <script src="chatflow.js"></script>
+</body>
+</html>
